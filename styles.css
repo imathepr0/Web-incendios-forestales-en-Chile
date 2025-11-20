@@ -1,0 +1,332 @@
+/* ======================
+   VARIABLES Y TEMA
+====================== */
+:root {
+    /* MODO CLARO */
+    --primary: #e65100; 
+    --primary-hover: #bf360c;
+    
+    --bg: #f2f4f6; /* Gris muy suave */
+    --text: #2c3e50;
+    --card-bg: #ffffff;
+    
+    --border-color: rgba(0,0,0,0.08);
+    --navbar-bg: rgba(230, 81, 0, 0.9); /* Traslúcido para efecto blur */
+    
+    --radius: 16px;
+    --shadow: 0 6px 25px rgba(0, 0, 0, 0.06);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* MODO OSCURO */
+[data-bs-theme="dark"] {
+    --bg: #121212; 
+    --text: #e0e0e0;
+    /* Naranja intenso rojizo (fuego), NO amarillo */
+    --primary: #ff6d00; 
+    --primary-hover: #ff9100;
+    
+    --card-bg: #1e1e1e;
+    --border-color: rgba(255,255,255,0.1);
+    --navbar-bg: rgba(20, 20, 20, 0.95);
+    --shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+html, body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .navbar-brand {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+p {
+    line-height: 1.8;
+    font-weight: 300;
+    font-size: 1.05rem;
+}
+
+/* ======================
+   NAVBAR (MEJORADA Y CORREGIDA)
+====================== */
+#mainNavbar {
+    padding: 0.8rem 0;
+    background: var(--navbar-bg);
+    backdrop-filter: blur(12px); 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    transition: var(--transition);
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: white !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Estilo SOLO para los links dentro de #mainNavbar en escritorio (texto blanco por defecto) */
+#mainNavbar .nav-link {
+    color: rgba(255,255,255,0.95) !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin: 0 4px;
+    transition: var(--transition);
+}
+
+#mainNavbar .nav-link:hover, #mainNavbar .nav-link.active {
+    color: white !important;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    transform: translateY(-1px);
+}
+
+#navIconGroup button {
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    background: rgba(255,255,255,0.1);
+}
+#navIconGroup button:hover {
+    background: white;
+    color: var(--primary);
+}
+
+/* ======================
+   HERO SECTION
+====================== */
+.hero-section {
+    position: relative;
+    height: 85vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background: url('./foto_0000000120240104181531.jpg') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.8));
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    padding: 20px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+}
+
+.hero-lead {
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    background: rgba(0,0,0,0.3);
+    padding: 15px;
+    border-radius: 10px;
+    backdrop-filter: blur(4px);
+}
+
+.btn-hero {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+}
+.btn-hero:hover {
+    background: #ff6d00;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* ======================
+   COMPARADOR
+====================== */
+.mySwiper { width: 100%; padding-bottom: 40px; }
+.ba-compare {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9; 
+    overflow: hidden;
+    border-radius: var(--radius);
+    cursor: ew-resize;
+    user-select: none;
+    box-shadow: var(--shadow);
+    background: #333;
+}
+.ba-compare img {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover; pointer-events: none; display: block;
+}
+.ba-before { z-index: 1; }
+.ba-after { 
+    z-index: 2; 
+    clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+    overflow: hidden;
+    border-right: 4px solid #ffffff; 
+    box-shadow: 5px 0 15px rgba(0,0,0,0.3); 
+}
+.ba-divider {
+    position: absolute; top: 0; left: 50%; width: 4px; height: 100%;
+    z-index: 10; transform: translateX(-50%); pointer-events: none;
+    background: rgba(255,255,255,0.3);
+}
+.ba-circle {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px; height: 40px;
+    background: var(--primary);
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    display: flex; align-items: center; justify-content: center; color: white;
+}
+
+/* ======================
+   TABS IMPACTO
+====================== */
+.nav-pills .nav-link {
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-weight: 600;
+    color: var(--primary) !important; 
+    background: transparent;
+    border: 1px solid var(--border-color);
+    margin: 0 5px;
+}
+.nav-pills .nav-link.active {
+    background: var(--primary); 
+    color: white !important; 
+    border-color: var(--primary);
+}
+.tab-content {
+    background: var(--card-bg) !important; 
+    border: 1px solid var(--border-color);
+    color: var(--text);
+}
+
+/* ======================
+   OTROS COMPONENTES
+====================== */
+.section-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    transition: var(--transition);
+}
+.hover-lift { transition: transform 0.3s ease; }
+.hover-lift:hover { transform: translateY(-5px); }
+
+.accordion-button {
+    background: var(--card-bg);
+    color: var(--text);
+}
+.accordion-button:not(.collapsed) {
+    background: var(--primary);
+    color: white;
+}
+.accordion-body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* ======================
+   SOLUCIÓN: MODALES EN MODO OSCURO
+====================== */
+/* Sobrescribe las clases de Bootstrap bg-light y text-dark cuando el tema es oscuro */
+[data-bs-theme="dark"] .modal-content {
+    background-color: var(--card-bg) !important;
+    color: var(--text) !important;
+    border-color: var(--border-color);
+}
+/* Invertir color del botón cerrar para que se vea blanco en modo oscuro */
+[data-bs-theme="dark"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Clase de resaltado para búsqueda */
+.highlight-pulse {
+    animation: pulse-yellow 2s ease-out;
+    border-radius: 4px;
+    padding: 2px;
+}
+
+@keyframes pulse-yellow {
+    0% { background-color: rgba(255, 235, 59, 0.8); color: #000; transform: scale(1.05); }
+    50% { background-color: rgba(255, 235, 59, 0.4); transform: scale(1); }
+    100% { background-color: transparent; }
+}
+
+/* ======================
+   MEDIA QUERY: MÓVIL
+====================== */
+@media (max-width: 991.98px) {
+    .hero-title { font-size: 2.5rem; }
+    .navbar-collapse {
+        background: var(--card-bg);
+        padding: 20px; margin-top: 10px; border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        max-height: 80vh; overflow-y: auto;
+    }
+    
+    /* SOLUCIÓN: MENÚ MÓVIL - TEXTO NEGRO */
+    /* Forzamos color negro para que se lea bien sobre fondo blanco */
+    #mainNavbar .nav-link { 
+        color: black !important; 
+        opacity: 1 !important;
+    }
+    
+    /* El activo sigue siendo naranjo */
+    #mainNavbar .nav-link.active { 
+        color: var(--primary) !important; 
+        text-shadow: none; 
+    }
+
+    /* Ajuste para modo oscuro en móvil: texto blanco */
+    [data-bs-theme="dark"] #mainNavbar .nav-link { 
+        color: white !important; 
+    }
+    [data-bs-theme="dark"] #mainNavbar .nav-link.active { 
+        color: var(--primary) !important; 
+    }
+}
+
+/* Barra de búsqueda */
+#searchBar {
+    position: fixed; top: 100px; left: 50%; transform: translateX(-50%);
+    background: var(--card-bg); border-radius: 50px; padding: 10px;
+    width: 90%; max-width: 600px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    z-index: 1040; opacity: 0; visibility: hidden; transition: var(--transition);
+    border: 2px solid var(--primary);
+}
+#searchBar.show { opacity: 1; visibility: visible; top: 85px; }

@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Incendios Forestales Chile | Prevención y Educación</title>
+
+        <!-- Fuentes -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Merriweather:ital,wght@0,700;1,400&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+        
+        <!-- Librerías CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+        
+        <!-- CSS Personalizado -->
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    
+    <body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="100">
+
+        <!-- Navbar -->
+        <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top navbar-dark">
+            <div class="container">
+                <a class="navbar-brand">
+                    <i class="fa fa-fire me-2"></i>INCENDIOS CHILE
+                </a>
+                
+                <div class="d-flex align-items-center gap-2 order-lg-3" id="navIconGroup">
+                    <button id="searchToggle" class="btn btn-sm" title="Buscar">
+                        <i class="fa fa-magnifying-glass"></i>
+                    </button>
+                    <button id="themeToggle" class="btn btn-sm" title="Alternar tema">
+                        <i class="fa fa-moon"></i>
+                    </button>
+                    <button class="navbar-toggler d-lg-none border-0 ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse">
+                        <i class="fa fa-bars text-white fs-3"></i>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse order-lg-2" id="navCollapse">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item"><a class="nav-link" href="#causas">Causas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#impactos">Impactos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#estadisticas">Estadísticas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#prevencion">Prevención</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#casos-historicos">Casos</a></li>
+                        <!-- CAMBIO: Galería por Comparativa -->
+                        <li class="nav-item"><a class="nav-link" href="#comparativas">Comparativa</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#preguntas-frecuentes">Preguntas</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Barra de Búsqueda -->
+        <div id="searchBar">
+            <div class="input-group">
+                <span class="input-group-text bg-transparent border-0"><i class="fa fa-search text-muted"></i></span>
+                <input id="searchInput" type="search" class="form-control border-0 shadow-none" placeholder="Buscar en el sitio..." />
+                <button id="searchBtn" class="btn btn-primary rounded-pill px-4">Buscar</button>
+            </div>
+            <div id="searchResults" class="mt-2 px-2" style="max-height: 300px; overflow-y: auto;"></div>
+        </div>
+
+        <!-- HERO SECTION -->
+        <header class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+                <h1 class="hero-title">INCENDIOS FORESTALES EN CHILE</h1>
+                <p class="hero-lead">Un incendio forestal es un fuego que, cualquiera sea su origen y con peligro o daño a las personas, la propiedad o el ambiente, se propaga sin control en terrenos rurales, a través de vegetación leñosa, arbustiva o herbácea, viva o muerta.</p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="#prevencion" class="btn btn-hero">¿Cómo Prevenir?</a>
+                    <a href="#estadisticas" class="btn btn-outline-light rounded-pill px-4 py-3 fw-bold border-2 text-decoration-none">Ver Datos</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="container my-5">
+
+            <!-- SECCIÓN CAUSAS -->
+            <section id="causas" class="my-5 section-card p-4 p-lg-5" data-aos="fade-up">
+                <h2 class="section-title"><i class="fa fa-fire"></i> Causas y Origen</h2>
+                
+                <div class="row">
+                    <div class="col-12">
+                        <p class="lead fw-bold text-primary">El 99.7% de los incendios en Chile son causados por el ser humano.</p>
+                        <p>
+                            En Chile, los incendios forestales no son "naturales" en su inmensa mayoría. Se originan principalmente por negligencia, accidentalidad o intencionalidad humana. Factores como el descuido en zonas de camping, colillas de cigarro mal apagadas, quema de basura o rastrojos agrícolas sin autorización, y fallas en el mantenimiento del tendido eléctrico son detonantes comunes.
+                        </p>
+                        <p>
+                            A esto se suma un factor amplificador: el <strong>Cambio Climático</strong>. La zona central de Chile atraviesa una "megasequía" de más de una década, lo que ha dejado la vegetación con un contenido de humedad extremadamente bajo (estrés hídrico). Esta vegetación seca actúa como un combustible altamente inflamable, listo para arder con la más mínima chispa.
+                        </p>
+                        
+                        <div class="alert alert-warning border-0 shadow-sm mt-4 d-flex align-items-center p-4">
+                            <i class="fa fa-temperature-high fs-2 me-3 text-danger"></i>
+                            <div>
+                                <h5 class="alert-heading m-0">La Regla del 30-30-30</h5>
+                                <small>Cuando se juntan más de <strong>30°C</strong> de temperatura, menos de <strong>30%</strong> de humedad relativa y vientos sobre <strong>30 km/h</strong>, el comportamiento del fuego se vuelve extremo e impredecible.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN IMPACTOS -->
+            <section id="impactos" class="my-5 section-card p-4 p-lg-5" data-aos="fade-up">
+                <h2 class="section-title"><i class="fa fa-chart-pie"></i> Impactos Multidimensionales</h2>
+                <p class="mb-4">El fuego altera drásticamente el entorno. Selecciona una categoría para ver los detalles.</p>
+                
+                <div class="impact-tabs-container mb-4">
+                    <ul class="nav nav-pills nav-fill" id="impactTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="ambient-tab" data-bs-toggle="tab" data-bs-target="#ambient" type="button">Ambiental</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="social-tab" data-bs-toggle="tab" data-bs-target="#social" type="button">Social</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="economico-tab" data-bs-toggle="tab" data-bs-target="#economico" type="button">Económico</button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="tab-content p-4 border rounded" id="impactTabContent" style="background-color: var(--card-bg);">
+                    <div class="tab-pane fade show active" id="ambient" role="tabpanel">
+                        <div class="row g-4 align-items-center">
+                            <!-- CAMBIO: Se eliminó la imagen del suelo erosionado -->
+                            <div class="col-12">
+                                <h4 class="text-success fw-bold"><i class="fa fa-leaf me-2"></i>Daño Ecológico</h4>
+                                <p>La destrucción de la cubierta vegetal deja el suelo desnudo y vulnerable. Esto provoca erosión y, cuando llegan las lluvias de invierno, aumenta el riesgo de aluviones. Además, se pierde la biodiversidad, mueren animales nativos que no alcanzan a escapar y se contaminan las fuentes de agua con cenizas.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="social" role="tabpanel">
+                        <h4 class="text-info fw-bold"><i class="fa fa-users me-2"></i>Impacto Social</h4>
+                        <p>Es la cara más dolorosa de la emergencia: pérdida de vidas humanas, destrucción de hogares y perdida de mascotas. Las familias sufren desplazamiento, pérdida de patrimonio y efectos psicológicos duraderos como estrés postraumático y ansiedad ante el humo o el calor extremo.</p>
+                    </div>
+                    <div class="tab-pane fade" id="economico" role="tabpanel">
+                        <h4 class="text-warning fw-bold"><i class="fa fa-coins me-2"></i>Pérdidas Económicas</h4>
+                        <p>El costo es gigantesco: incluye el gasto operativo de aviones y brigadistas para apagar el fuego, la reconstrucción de casas, escuelas y redes eléctricas, y la pérdida de ingresos por turismo, agricultura y actividad forestal paralizada.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ESTADÍSTICAS -->
+            <section id="estadisticas" class="my-5 section-card p-4" data-aos="fade-up">
+                <h2 class="section-title"><i class="fa fa-chart-line"></i> Estadísticas Recientes</h2>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle caption-top">
+                        <caption>Datos oficiales de temporadas recientes (Fuente: CONAF)</caption>
+                        <thead class="table-dark">
+                            <tr><th>Temporada</th><th>Nº Eventos</th><th>Superficie Afectada</th><th>Origen Humano</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>2023-2024</td><td>5.846</td><td class="fw-bold">71.923 ha</td><td>99.7%</td></tr>
+                            <tr><td>2022-2023</td><td>6.797</td><td class="fw-bold">428.343 ha</td><td>99.7%</td></tr>
+                            <tr><td>2021-2022</td><td>7.375</td><td>125.335 ha</td><td>99.7%</td></tr>
+                            <tr><td>2020-2021</td><td>7.116</td><td>35.601 ha</td><td>99.7%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PREVENCIÓN -->
+            <section id="prevencion" class="my-5 section-card p-4 p-lg-5" data-aos="fade-up">
+                <h2 class="section-title"><i class="fa fa-shield-halved"></i> Prevención Completa</h2>
+                <p>La prevención es más barata y efectiva que el combate. Aquí te detallamos qué hacer.</p>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4 class="h5 text-primary border-bottom pb-2">A Nivel Personal y Comunitario</h4>
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item bg-transparent"><i class="fa fa-check text-success me-2"></i><strong>Casa Segura:</strong> Mantén el pasto corto y retira basura, hojas secas y ramas en los techos.</li>
+                            <li class="list-group-item bg-transparent"><i class="fa fa-check text-success me-2"></i><strong>Distancia:</strong> No acumules leña ni balones de gas pegados a la casa.</li>
+                            <li class="list-group-item bg-transparent"><i class="fa fa-check text-success me-2"></i><strong>Herramientas:</strong> Evita usar galleteras o soldadoras al aire libre en días de calor.</li>
+                            <li class="list-group-item bg-transparent"><i class="fa fa-check text-success me-2"></i><strong>Aviso:</strong> Si ves humo, llama de inmediato al 130 (CONAF).</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h4 class="h5 text-primary border-bottom pb-2">A Nivel Institucional</h4>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item bg-transparent"><i class="fa fa-building text-secondary me-2"></i><strong>Gestión de Combustible:</strong> Realizar silvicultura preventiva (raleos y podas) en bosques y plantaciones.</li>
+                            <li class="list-group-item bg-transparent"><i class="fa fa-building text-secondary me-2"></i><strong>Infraestructura:</strong> Mantener las fajas de seguridad bajo los tendidos eléctricos.</li>
+                            <li class="list-group-item bg-transparent"><i class="fa fa-building text-secondary me-2"></i><strong>Planificación:</strong> Regular la construcción de viviendas en zonas de alto riesgo forestal.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- CASOS HISTÓRICOS -->
+            <section id="casos-historicos" class="my-5" data-aos="fade-up">
+                <h2 class="section-title"><i class="fa fa-clock-rotate-left"></i> Casos Históricos</h2>
+                <p class="mb-4">Haz clic en "Ver más detalles" para leer la historia completa.</p>
+                
+                <div class="row g-4">
+                    <!-- Caso 1 -->
+                    <div class="col-md-4">
+                        <div class="section-card h-100 d-flex flex-column hover-lift" data-bs-toggle="modal" data-bs-target="#modalCaso1" style="cursor: pointer;">
+                            <img src="https://images.unsplash.com/photo-1615092296061-e2ccfeb2f3d6?q=80&w=800&auto=format&fit=crop" class="w-100" style="height: 220px; object-fit: cover;" alt="Incendio Viña 2024">
+                            <div class="p-4 flex-grow-1">
+                                <span class="badge bg-danger mb-2">2024</span>
+                                <h5 class="fw-bold">Viña del Mar y Quilpué</h5>
+                                <p class="small mb-0">La tragedia urbana más grande reciente. +130 fallecidos.</p>
+                                <div class="mt-3 text-primary fw-bold small">Ver más detalles <i class="fa fa-arrow-right ms-1"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Caso 2 -->
+                    <div class="col-md-4">
+                        <div class="section-card h-100 d-flex flex-column hover-lift" data-bs-toggle="modal" data-bs-target="#modalCaso2" style="cursor: pointer;">
+                            <img src="./valpo-en-llamas-7.jpg" class="w-100" style="height: 220px; object-fit: cover;" alt="Tormenta de Fuego">
+                            <div class="p-4 flex-grow-1">
+                                <span class="badge bg-warning text-dark mb-2">2017</span>
+                                <h5 class="fw-bold">La Tormenta de Fuego</h5>
+                                <p class="small mb-0">580,000 hectáreas quemadas. Santa Olga desapareció.</p>
+                                <div class="mt-3 text-primary fw-bold small">Ver más detalles <i class="fa fa-arrow-right ms-1"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Caso 3 -->
+                    <div class="col-md-4">
+                        <div class="section-card h-100 d-flex flex-column hover-lift" data-bs-toggle="modal" data-bs-target="#modalCaso3" style="cursor: pointer;">
+                            <img src="./maxresdefault.jpg" class="w-100" style="height: 220px; object-fit: cover;" alt="Gran Incendio Valparaiso 2014">
+                            <div class="p-4 flex-grow-1">
+                                <span class="badge bg-secondary mb-2">2014</span>
+                                <h5 class="fw-bold">Gran Incendio Valparaíso</h5>
+                                <p class="small mb-0">El fuego arrasó los cerros y dejó 12,000 damnificados.</p>
+                                <div class="mt-3 text-primary fw-bold small">Ver más detalles <i class="fa fa-arrow-right ms-1"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COMPARADOR IMÁGENES -->
+            <section id="comparativas" class="my-5 section-card p-4" data-aos="zoom-in">
+                <h2 class="section-title"><i class="fa fa-sliders"></i> Antes y Después</h2>
+                <p class="mb-4">Desliza la barra central para ver el impacto real.</p>
+
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <!-- Slide 1 -->
+                        <div class="swiper-slide">
+                            <div class="ba-compare">
+                                <img src="./2014_valparaiso_before.png" alt="Antes" class="ba-before">
+                                <img src="./2014sep14_valparaiso_after.png" alt="Después" class="ba-after">
+                                <div class="ba-divider"><div class="ba-circle"><i class="fa fa-arrows-left-right"></i></div></div>
+                                <div class="ba-meta">Valparaíso, 2014</div>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="swiper-slide">
+                            <div class="ba-compare">
+                                <img src="./pov_homes_town_quilpue_before.webp" alt="Antes" class="ba-before">
+                                <img src="./pov_homes_town_quilpue_after_5feb.webp" alt="Después" class="ba-after">
+                                <div class="ba-divider"><div class="ba-circle"><i class="fa fa-arrows-left-right"></i></div></div>
+                                <div class="ba-meta">Quilpué (Casas), 2024</div>
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="swiper-slide">
+                            <div class="ba-compare">
+                                <img src="./pov_quebrada_escobares_quilpue_before.webp" alt="Antes" class="ba-before">
+                                <img src="./pov_quebrada_escobares_quilpue_after_5feb.webp" alt="Después" class="ba-after">
+                                <div class="ba-divider"><div class="ba-circle"><i class="fa fa-arrows-left-right"></i></div></div>
+                                <div class="ba-meta">Quebrada Escobares, 2024</div>
+                            </div>
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="swiper-slide">
+                            <div class="ba-compare">
+                                <img src="./quilpue_before_20dic2023.webp" alt="Antes" class="ba-before">
+                                <img src="./quilpue_after_5feb2024.webp" alt="Después" class="ba-after">
+                                <div class="ba-divider"><div class="ba-circle"><i class="fa fa-arrows-left-right"></i></div></div>
+                                <div class="ba-meta">Quilpué (Satelital), 2024</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section id="preguntas-frecuentes" class="my-5 section-card p-4 p-lg-5" data-aos="fade-up">
+                <h2 class="section-title"><i class="fa fa-circle-question"></i> Preguntas Frecuentes</h2>
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">¿Qué hacer si detecto un incendio?</button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                <strong>Llame al 130 (CONAF), 132 (Bomberos) o 133 (Carabineros)</strong>. Informe la ubicación lo más exacta posible. No intente combatir un incendio forestal por su cuenta si no tiene el entrenamiento; aléjese a un lugar seguro.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">¿Cómo prevenir incendios en mi propiedad?</button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Mantenga el techo y las canaletas limpias. Despeje un perímetro de <strong>10 metros</strong> alrededor de su casa libre de pasto seco. Pode las ramas de los árboles para que no toquen cables eléctricos.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">¿Qué es la "Regla del 30-30-30"?</button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Indica condiciones de riesgo extremo: <strong>30°C</strong> temperatura, <strong>30%</strong> humedad y <strong>30 km/h</strong> de viento.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">¿Diferencia entre CONAF, SENAPRED y Bomberos?</button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                <strong>CONAF:</strong> Expertos forestales (rural). <strong>Bomberos:</strong> Voluntarios (estructural/interfaz). <strong>SENAPRED:</strong> Coordina emergencias y evacuaciones.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">¿Está permitido hacer quemas?</button>
+                        </h2>
+                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                <strong>No.</strong> Quemar basura está prohibido. Las quemas agrícolas requieren aviso a CONAF y están prohibidas en verano.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- MODALES PARA CASOS HISTÓRICOS -->
+        
+        <!-- Modal 1: Viña 2024 -->
+        <div class="modal fade" id="modalCaso1" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content bg-light text-dark">
+                    <div class="modal-header border-0">
+                        <h5 class="modal-title fw-bold">Incendios de Viña del Mar y Quilpué (2024)</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="https://images.unsplash.com/photo-1615092296061-e2ccfeb2f3d6?q=80&w=800&auto=format&fit=crop" class="w-100 rounded mb-3" style="height: 300px; object-fit: cover;" alt="Viña del Mar 2024">
+                        <p>Ocurrió entre el 2 y 5 de febrero de 2024. Fue una tormenta de fuego urbana impulsada por vientos anómalos y temperaturas extremas.</p>
+                        <ul>
+                            <li><strong>Impacto:</strong> Más de 130 fallecidos y miles de casas quemadas en zonas como El Olivar y Pompeya.</li>
+                            <li><strong>Causa:</strong> Se investiga intencionalidad en múltiples focos simultáneos en la Reserva Lago Peñuelas.</li>
+                            <li><strong>Lección:</strong> Evidenció la falta de vías de evacuación y la peligrosidad de los monocultivos cerca de la ciudad.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 2: Tormenta de Fuego 2017 -->
+        <div class="modal fade" id="modalCaso2" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content bg-light text-dark">
+                    <div class="modal-header border-0">
+                        <h5 class="modal-title fw-bold">La Tormenta de Fuego (2017)</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="./valpo-en-llamas-7.jpg" class="w-100 rounded mb-3" style="height: 300px; object-fit: cover;" alt="Tormenta de Fuego 2017">
+                        <p>Conocida como la "Tormenta de Fuego", afectó a la zona centro-sur (O'Higgins, Maule, Biobío).</p>
+                        <ul>
+                            <li><strong>Impacto:</strong> 580,000 hectáreas consumidas. El pueblo de Santa Olga fue totalmente destruido.</li>
+                            <li><strong>Hito:</strong> Marcó la llegada del SuperTanker y la ayuda internacional masiva.</li>
+                            <li><strong>Consecuencia:</strong> Impulsó la modernización de CONAF y el sistema de alertas SAE.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 3: Valparaíso 2014 -->
+        <div class="modal fade" id="modalCaso3" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content bg-light text-dark">
+                    <div class="modal-header border-0">
+                        <h5 class="modal-title fw-bold">Gran Incendio de Valparaíso (2014)</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="./maxresdefault.jpg" class="w-100 rounded mb-3" style="height: 300px; object-fit: cover;" alt="Valparaíso 2014">
+                        <p>Comenzó en el sector de La Pólvora y el viento lo empujó hacia los cerros de Valparaíso.</p>
+                        <ul>
+                            <li><strong>Impacto:</strong> 2,900 viviendas destruidas, 15 fallecidos y 12,500 damnificados.</li>
+                            <li><strong>Factor Clave:</strong> La acumulación de basura en las quebradas y la difícil topografía impidieron el acceso de bomberos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="bg-dark text-white py-5 mt-5">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-md-6 text-center text-md-start">
+                        <h5 class="text-primary fw-bold mb-2">INCENDIOS FORESTALES CHILE</h5>
+                        <p class="small text-secondary mb-0">Material informativo diseñado para fines educativos y de concientización ciudadana.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <a href="https://www.instagram.com/chile.sinfuego?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="text-decoration-none text-white fs-3 hover-scale">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- SCRIPTS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
